@@ -1,0 +1,59 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">Triage Assessment</h3>
+        </div>
+        <div class="card-body">
+          <div id="conversation" class="mb-4">
+            <!-- Questions and responses will be added here -->
+          </div>
+
+          <div id="current-question" class="mb-4">
+            <h5 class="card-title">Current Question:</h5>
+            <p class="card-text"><%= @question %></p>
+          </div>
+
+          <%= form_with url: continue_triage_index_path, method: :post, local: true, class: "response-form" do |f| %>
+            <%= f.hidden_field :session_id, value: @session_id %>
+            
+            <div class="form-group">
+              <%= f.label :response, "Your Response:" %>
+              <%= f.text_area :response, class: "form-control", rows: 3, required: true %>
+            </div>
+
+            <%= f.submit "Submit", class: "btn btn-primary mt-3" %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%= javascript_tag do %>
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('.response-form');
+    const conversation = document.getElementById('conversation');
+    
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Add the question and response to the conversation
+      const question = document.querySelector('#current-question p').textContent;
+      const response = document.querySelector('#response').value;
+      
+      conversation.innerHTML += `
+        <div class="question mb-3">
+          <strong>Question:</strong> ${question}
+        </div>
+        <div class="response mb-4">
+          <strong>Response:</strong> ${response}
+        </div>
+      `;
+      
+      // Submit the form
+      form.submit();
+    });
+  });
+<% end %> 

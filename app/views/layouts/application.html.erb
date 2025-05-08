@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>trIAgem - Sistema de Triagem</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag 'application', media: 'all' %>
+    <%= javascript_include_tag 'application', 'data-turbo-track': 'reload', defer: true %>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <h1>trIAgem</h1>
+      </div>
+      <div class="navbar-menu">
+        <a href="/" class="nav-item">Início</a>
+        <a href="/patients" class="nav-item">Pacientes</a>
+        <a href="<%= new_triage_path %>" class="nav-item">Nova Triagem</a>
+      </div>
+    </nav>
+
+    <main class="container">
+      <%= yield %>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; <%= Time.current.year %> trIAgem - Sistema de Triagem Inteligente</p>
+    </footer>
+  </body>
+</html>

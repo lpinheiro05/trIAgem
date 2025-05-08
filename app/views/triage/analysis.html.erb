@@ -1,0 +1,59 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">Triage Result</h3>
+        </div>
+        <div class="card-body">
+          <div class="risk-level mb-4">
+            <h4>Risk Level: 
+              <span class="badge <%= @analysis['risk_level'] %>-badge">
+                <%= @analysis['risk_level'].upcase %>
+              </span>
+            </h4>
+            <p>
+              <% case @analysis['risk_level'] %>
+                <% when 'red' %>
+                  <strong>Emergency:</strong> Seek immediate medical attention!
+                <% when 'orange' %>
+                  <strong>Urgent:</strong> You should see a doctor as soon as possible.
+                <% when 'yellow' %>
+                  <strong>Moderate:</strong> Medical attention is recommended soon.
+                <% when 'green' %>
+                  <strong>Low risk:</strong> Monitor your symptoms and see a doctor if they worsen.
+                <% when 'blue' %>
+                  <strong>Non-urgent:</strong> Routine care may be sufficient.
+                <% else %>
+                  <strong>Unknown risk level.</strong>
+              <% end %>
+            </p>
+          </div>
+
+          <div class="summary mb-4">
+            <h5>Possible Conditions or Injuries:</h5>
+            <p>
+              <%= @analysis['friendly_summary'] || "Our system is analyzing your symptoms. Please consult a healthcare professional for a precise diagnosis." %>
+            </p>
+          </div>
+
+          <%= link_to "Start New Triage", triage_index_path, class: "btn btn-primary mt-4" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .red-badge { background-color: #dc3545; }
+  .orange-badge { background-color: #fd7e14; }
+  .yellow-badge { background-color: #ffc107; }
+  .green-badge { background-color: #28a745; }
+  .blue-badge { background-color: #17a2b8; }
+  
+  .badge {
+    color: white;
+    padding: 0.5em 1em;
+    border-radius: 0.25rem;
+  }
+</style> 

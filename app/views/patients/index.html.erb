@@ -1,0 +1,19 @@
+<h2>Próximos Pacientes</h2>
+<div class="card" style="width:100%; margin-top:2rem;">
+  <table style="width:100%;">
+    <thead>
+      <tr>
+        <th>Número</th>
+        <th>Nome</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @patients.each do |patient| %>
+        <tr>
+          <td><%= patient[:number] %></td>
+          <td><%= patient[:name] %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div> 
